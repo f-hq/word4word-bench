@@ -74,12 +74,12 @@ The official score of an agent and a model with one word processor is its score 
 
 ## Running
 
-You need Docker 24 or newer, Harbor 0.28 and an endpoint that serves an OpenAI model to Codex. The images hold Codex 0.178.0, because the tasks allow no network for installing an agent.
+You need Docker 24 or newer, Harbor 0.28.0 and an endpoint that serves an OpenAI model to Codex. Install Harbor with `uv tool install harbor==0.28.0`. The images hold Codex 0.178.0, because the tasks allow no network for installing an agent.
 
 First build the images:
 
 ```bash
-image/build-images.sh
+bash image/build-images.sh
 ```
 
 The script builds five images in the local Docker store. Each Dockerfile installs only pinned public files: Debian by its digest with exact package versions, and Codex 0.178.0 and F-Office 0.10.0 from their GitHub releases, checked by their SHA-256. The script names each image by a hash of its Dockerfile, so the names match the ones in the tasks and the setups, and it writes them to `image/images.txt`. It also copies F-Office's skill out of F-Office's image to `skills/foffice/`. Harbor must see the local images: if Docker's default builder is not the one called `default`, set `BUILDX_BUILDER=default`.
@@ -92,7 +92,13 @@ harbor run -p tasks -c configs/mcp-tool-only.yaml --mcp-config configs/foffice-m
 harbor run -p tasks -c configs/libreoffice-tool-only.yaml -a codex -m openai/gpt-6.1-sol -k 3
 ```
 
-The open setups use `cli-open.yaml`, `mcp-open.yaml` and `libreoffice-open.yaml` in the same way. With `-a oracle` every task must get the reward 1, and with `-a nop` the reward 0.
+The open setups use `cli-open.yaml`, `mcp-open.yaml` and `libreoffice-open.yaml` in the same way.
+
+To check the tasks without a model, run each setup with `-a oracle`, which must give every task the reward 1, and with `-a nop`, which must give every task the reward 0. Leave out `--skill` and `--mcp-config` in these checks, because Harbor does not start these two agents with a skill or an MCP server:
+
+```bash
+harbor run -p tasks -c configs/mcp-tool-only.yaml -a oracle
+```
 
 ## Contents
 
