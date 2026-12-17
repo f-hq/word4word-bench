@@ -28,6 +28,12 @@ These runs used GPT-6.1 Sol in Codex 0.178.0, with 3 tries of each task in each 
 
 F-Office solved all 90 tries in both setups. With LibreOffice only, the agent solved 3 of 90 tries, all on the same task. In the open setup it solved 22 of 90. F-Office's MCP server has not been run yet.
 
+<p align="center"><img src="charts/scores.svg" alt="Word4Word Bench scores: F-Office 100% in the tool-only and the open setup; LibreOffice 3.33% in the tool-only setup and 24.44% in the open setup" width="720"></p>
+
+With LibreOffice, the open setup helps most on the text changes (9 of 15 tries) and the layout changes (9 of 12 tries), which the agent can make in the XML of the file. On the questions about the pages, the agent solved 4 of 48 tries.
+
+<p align="center"><img src="charts/scores-by-task.svg" alt="Scores by kind of task: F-Office 100% on every kind; LibreOffice tool-only 6.3% on page questions and 0% on the other kinds; LibreOffice open 8.3% on page questions, 60% on text edits, 75% on layout changes and 0% on contents lists and page comments" width="720"></p>
+
 The full records of these runs, with every command of the agent, the files it wrote and the check of each try, are in the Dataset [f-hq/word4word-bench-runs](https://huggingface.co/datasets/f-hq/word4word-bench-runs).
 
 ## Tasks
@@ -94,6 +100,7 @@ The open setups use `cli-open.yaml`, `mcp-open.yaml` and `libreoffice-open.yaml`
 - `configs/` holds the run configs of the setups.
 - `skills/foffice/` holds F-Office's skill for the command line setups.
 - `image/` holds the Dockerfiles of the images, the script that builds them and the list of the images in `images.txt`.
+- `charts/` holds the charts of the results.
 - `logo.svg` is the logo.
 
 The same files are in the GitHub repository [f-hq/word4word-bench](https://github.com/f-hq/word4word-bench) and in the Hugging Face Dataset [f-hq/word4word-bench](https://huggingface.co/datasets/f-hq/word4word-bench).
