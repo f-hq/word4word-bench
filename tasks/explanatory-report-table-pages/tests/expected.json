@@ -1,0 +1,15 @@
+{
+  "answer": [
+    13
+  ],
+  "answer_file": "out/answer.json",
+  "find": [
+    "Zamestnanosť",
+    "Kategórie 610 a 620 sú z tejto prílohy automaticky prenášané"
+  ],
+  "key": "pages",
+  "kind": "question",
+  "question": "pages-of",
+  "start": "explanatory-report.docx",
+  "task": "explanatory-report-table-pages"
+}

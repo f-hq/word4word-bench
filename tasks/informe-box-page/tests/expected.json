@@ -1,0 +1,12 @@
+{
+  "answer": 31,
+  "answer_file": "out/answer.json",
+  "find": [
+    "PARTE B - MEDIDAS PREVENTIVAS Y CORRECTIVAS ADOPTADAS EN PLANES DE MEJORAMIENTO."
+  ],
+  "key": "page",
+  "kind": "question",
+  "question": "page-of",
+  "start": "informe.docx",
+  "task": "informe-box-page"
+}

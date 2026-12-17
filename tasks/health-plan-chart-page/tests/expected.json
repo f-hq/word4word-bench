@@ -1,0 +1,12 @@
+{
+  "answer": 13,
+  "answer_file": "out/answer.json",
+  "find": [
+    "Proportion morbidity at the settlement health facilites"
+  ],
+  "key": "page",
+  "kind": "question",
+  "question": "page-of",
+  "start": "health-plan.docx",
+  "task": "health-plan-chart-page"
+}

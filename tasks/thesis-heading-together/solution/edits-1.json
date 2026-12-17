@@ -1,0 +1,8 @@
+[
+  {
+    "at": "w:document/w:body/w:p[670]/w:pPr",
+    "op": "add",
+    "pos": "prepend",
+    "value": "<w:keepNext/>"
+  }
+]

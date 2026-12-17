@@ -1,0 +1,12 @@
+{
+  "answer": 12,
+  "answer_file": "out/answer.json",
+  "find": [
+    "Health Equity and Social Determinants of Health (SDoH)"
+  ],
+  "key": "page",
+  "kind": "question",
+  "question": "page-of",
+  "start": "memorandum.docx",
+  "task": "memorandum-heading-page"
+}

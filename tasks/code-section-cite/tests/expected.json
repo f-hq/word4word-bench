@@ -1,0 +1,17 @@
+{
+  "cited": {
+    "find": [
+      "Sec. 262.0256.  PRE-BID CONFERENCE"
+    ],
+    "page": 22,
+    "what": "the start of Section 262.0256"
+  },
+  "correction": [
+    "at a mandatory pre-bid conference under Section 262.0256",
+    "at a mandatory pre-bid conference under Section 262.0256 (see page 22)"
+  ],
+  "docx": "out/code.docx",
+  "kind": "kept-pages",
+  "start": "code.docx",
+  "task": "code-section-cite"
+}

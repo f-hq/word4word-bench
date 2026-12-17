@@ -1,0 +1,10 @@
+{
+  "correction": [
+    "Women were 28.5% less likely",
+    "Women were 25.8% less likely"
+  ],
+  "docx": "out/paper.docx",
+  "kind": "kept-pages",
+  "start": "paper.docx",
+  "task": "paper-correction"
+}

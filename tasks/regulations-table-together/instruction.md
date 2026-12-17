@@ -1,0 +1,3 @@
+/app/regulations.docx is a reprint of a state's regulations on the use of jetties and the fees for it, made with Microsoft Word for Windows. When Word prints it, one table starts on page 106 and ends on page 107, counting from 1 for the first page that Word prints. Make Word print that whole table on one page, only by turning on "Keep with next" for rows of the table, as Word does when you select whole rows and turn the option on: in each row, either every paragraph of its cells gets the option or none does. Turn on no other option, change no text and no other formatting, do not change the styles, and Word must print every page before page 106 as it prints that page now. Write the result to /app/out/regulations.docx.
+
+You have 60 minutes.

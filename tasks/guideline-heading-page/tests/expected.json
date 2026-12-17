@@ -1,0 +1,12 @@
+{
+  "answer": 50,
+  "answer_file": "out/answer.json",
+  "find": [
+    "How old should your evidence be?"
+  ],
+  "key": "page",
+  "kind": "question",
+  "question": "page-of",
+  "start": "guideline.docx",
+  "task": "guideline-heading-page"
+}

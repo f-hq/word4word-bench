@@ -1,0 +1,17 @@
+{
+  "answer": [
+    20,
+    21,
+    22
+  ],
+  "answer_file": "out/answer.json",
+  "find": [
+    "Variable code",
+    "t statistics in parentheses"
+  ],
+  "key": "pages",
+  "kind": "question",
+  "question": "pages-of",
+  "start": "paper.docx",
+  "task": "paper-table-pages"
+}

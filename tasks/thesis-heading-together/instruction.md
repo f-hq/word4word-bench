@@ -1,0 +1,3 @@
+/app/thesis.docx is a master's thesis in school and counselling psychology on masculine norms, made with Microsoft Word for Windows. When Word prints it, the last text of page 87 is a heading, and the paragraph after the heading starts on page 88, counting from 1 for the first page that Word prints. Make Word print the heading on the same page as the start of that paragraph, only by turning on options of the heading's paragraph that keep paragraphs together: "Keep with next", "Keep lines together" or "Page break before". Change no text and no other formatting, do not change the styles, and Word must print every page before page 87 as it prints that page now. Write the result to /app/out/thesis.docx.
+
+You have 60 minutes.

@@ -1,0 +1,12 @@
+{
+  "answer": 4,
+  "answer_file": "out/answer.json",
+  "find": [
+    "What information do we look at?"
+  ],
+  "key": "page",
+  "kind": "question",
+  "question": "page-of",
+  "start": "plan-guideline.docx",
+  "task": "plan-guideline-heading-page"
+}

@@ -1,0 +1,8 @@
+[
+  {
+    "at": "w:styles/w:style[@w:styleId='Subsection']/w:pPr/w:spacing/@w:before",
+    "op": "replace",
+    "part": "word/styles.xml",
+    "value": "100"
+  }
+]

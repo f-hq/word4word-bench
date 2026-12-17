@@ -1,0 +1,12 @@
+{
+  "accepted": [
+    160
+  ],
+  "attribute": "before",
+  "docx": "out/act.docx",
+  "kind": "fewer-pages",
+  "name": "subsection",
+  "start": "act.docx",
+  "style": "subsection",
+  "task": "act-fewer-pages"
+}

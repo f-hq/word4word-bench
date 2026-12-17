@@ -1,0 +1,13 @@
+{
+  "accepted": [
+    80,
+    100
+  ],
+  "attribute": "before",
+  "docx": "out/redevelopment-act.docx",
+  "kind": "fewer-pages",
+  "name": "Subsection",
+  "start": "redevelopment-act.docx",
+  "style": "Subsection",
+  "task": "redevelopment-act-fewer-pages"
+}

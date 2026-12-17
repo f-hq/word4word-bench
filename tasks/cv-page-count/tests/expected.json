@@ -1,0 +1,9 @@
+{
+  "answer": 36,
+  "answer_file": "out/answer.json",
+  "key": "pages",
+  "kind": "question",
+  "question": "page-count",
+  "start": "cv.docx",
+  "task": "cv-page-count"
+}

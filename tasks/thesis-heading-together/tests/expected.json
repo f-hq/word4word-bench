@@ -1,0 +1,37 @@
+{
+  "accepted": [
+    [
+      "keepNext"
+    ],
+    [
+      "keepLines",
+      "keepNext"
+    ],
+    [
+      "pageBreakBefore"
+    ],
+    [
+      "keepNext",
+      "pageBreakBefore"
+    ],
+    [
+      "keepLines",
+      "pageBreakBefore"
+    ],
+    [
+      "keepLines",
+      "keepNext",
+      "pageBreakBefore"
+    ]
+  ],
+  "docx": "out/thesis.docx",
+  "item": {
+    "element": "w:p",
+    "index": 670
+  },
+  "kind": "kept-together",
+  "start": "thesis.docx",
+  "task": "thesis-heading-together",
+  "together": "heading",
+  "what": "the heading \"Confidentiality:\""
+}

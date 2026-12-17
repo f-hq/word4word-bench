@@ -1,0 +1,10 @@
+{
+  "author": "Reviewer",
+  "comment": "Please check this paragraph.",
+  "docx": "out/judgment.docx",
+  "kind": "commented",
+  "page": 11,
+  "paragraph": "Is regulation 9(9)(a) of the Immigration Regulations constitutionally invalid to the extent that it does not extend “exceptional circumstances” to include where an applicant is the spouse or child of a citizen or permanent resident?",
+  "start": "judgment.docx",
+  "task": "judgment-page-comment"
+}

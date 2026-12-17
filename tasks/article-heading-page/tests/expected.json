@@ -1,0 +1,12 @@
+{
+  "answer": 23,
+  "answer_file": "out/answer.json",
+  "find": [
+    "Conclusiones y Propuesta"
+  ],
+  "key": "page",
+  "kind": "question",
+  "question": "page-of",
+  "start": "article.docx",
+  "task": "article-heading-page"
+}

@@ -1,0 +1,38 @@
+{
+  "accepted": [
+    [
+      2,
+      3,
+      4
+    ],
+    [
+      1,
+      2,
+      3,
+      4
+    ],
+    [
+      2,
+      3,
+      4,
+      5
+    ],
+    [
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  ],
+  "docx": "out/regulations.docx",
+  "item": {
+    "element": "w:tbl",
+    "index": 43
+  },
+  "kind": "kept-together",
+  "start": "regulations.docx",
+  "task": "regulations-table-together",
+  "together": "table",
+  "what": "the table \"Pen and berth permits\" of clause 8, on the Challenger Boat Harbour at Fremantle"
+}

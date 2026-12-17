@@ -1,0 +1,10 @@
+{
+  "correction": [
+    "a minimum of 90 days’ notice",
+    "a minimum of 60 days’ notice"
+  ],
+  "docx": "out/report.docx",
+  "kind": "kept-pages",
+  "start": "report.docx",
+  "task": "report-notice-correction"
+}

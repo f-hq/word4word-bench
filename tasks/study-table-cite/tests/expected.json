@@ -1,0 +1,17 @@
+{
+  "cited": {
+    "find": [
+      "TABLE 3. Sex differences in depression and neuroticism"
+    ],
+    "page": 36,
+    "what": "Table 3"
+  },
+  "correction": [
+    "(Insert Table 3)",
+    "(Insert Table 3) (see page 36)"
+  ],
+  "docx": "out/study.docx",
+  "kind": "kept-pages",
+  "start": "study.docx",
+  "task": "study-table-cite"
+}

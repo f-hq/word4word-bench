@@ -1,0 +1,9 @@
+{
+  "answer": 37,
+  "answer_file": "out/answer.json",
+  "key": "pages",
+  "kind": "question",
+  "question": "page-count",
+  "start": "informe.docx",
+  "task": "informe-page-count"
+}

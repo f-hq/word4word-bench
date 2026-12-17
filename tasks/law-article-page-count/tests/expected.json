@@ -1,0 +1,9 @@
+{
+  "answer": 39,
+  "answer_file": "out/answer.json",
+  "key": "pages",
+  "kind": "question",
+  "question": "page-count",
+  "start": "law-article.docx",
+  "task": "law-article-page-count"
+}

@@ -1,0 +1,74 @@
+[
+  {
+    "at": "w:document/w:body/w:tbl[43]/w:tr[1]/w:tc[1]/w:p[1]/w:pPr/w:pStyle",
+    "op": "add",
+    "pos": "after",
+    "value": "<w:keepNext/>"
+  },
+  {
+    "at": "w:document/w:body/w:tbl[43]/w:tr[1]/w:tc[2]/w:p[1]/w:pPr/w:pStyle",
+    "op": "add",
+    "pos": "after",
+    "value": "<w:keepNext/>"
+  },
+  {
+    "at": "w:document/w:body/w:tbl[43]/w:tr[1]/w:tc[3]/w:p[1]/w:pPr/w:pStyle",
+    "op": "add",
+    "pos": "after",
+    "value": "<w:keepNext/>"
+  },
+  {
+    "at": "w:document/w:body/w:tbl[43]/w:tr[2]/w:tc[1]/w:p[1]/w:pPr/w:pStyle",
+    "op": "add",
+    "pos": "after",
+    "value": "<w:keepNext/>"
+  },
+  {
+    "at": "w:document/w:body/w:tbl[43]/w:tr[2]/w:tc[2]/w:p[1]/w:pPr/w:pStyle",
+    "op": "add",
+    "pos": "after",
+    "value": "<w:keepNext/>"
+  },
+  {
+    "at": "w:document/w:body/w:tbl[43]/w:tr[2]/w:tc[3]/w:p[1]/w:pPr/w:pStyle",
+    "op": "add",
+    "pos": "after",
+    "value": "<w:keepNext/>"
+  },
+  {
+    "at": "w:document/w:body/w:tbl[43]/w:tr[3]/w:tc[1]/w:p[1]/w:pPr/w:pStyle",
+    "op": "add",
+    "pos": "after",
+    "value": "<w:keepNext/>"
+  },
+  {
+    "at": "w:document/w:body/w:tbl[43]/w:tr[3]/w:tc[2]/w:p[1]/w:pPr/w:pStyle",
+    "op": "add",
+    "pos": "after",
+    "value": "<w:keepNext/>"
+  },
+  {
+    "at": "w:document/w:body/w:tbl[43]/w:tr[3]/w:tc[3]/w:p[1]/w:pPr/w:pStyle",
+    "op": "add",
+    "pos": "after",
+    "value": "<w:keepNext/>"
+  },
+  {
+    "at": "w:document/w:body/w:tbl[43]/w:tr[4]/w:tc[1]/w:p[1]/w:pPr/w:pStyle",
+    "op": "add",
+    "pos": "after",
+    "value": "<w:keepNext/>"
+  },
+  {
+    "at": "w:document/w:body/w:tbl[43]/w:tr[4]/w:tc[2]/w:p[1]/w:pPr/w:pStyle",
+    "op": "add",
+    "pos": "after",
+    "value": "<w:keepNext/>"
+  },
+  {
+    "at": "w:document/w:body/w:tbl[43]/w:tr[4]/w:tc[3]/w:p[1]/w:pPr/w:pStyle",
+    "op": "add",
+    "pos": "after",
+    "value": "<w:keepNext/>"
+  }
+]

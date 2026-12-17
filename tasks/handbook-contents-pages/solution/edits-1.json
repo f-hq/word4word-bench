@@ -1,0 +1,172 @@
+[
+  {
+    "at": "w:document/w:body/w:p[28]/w:hyperlink/w:r[7]/w:t/text()",
+    "op": "replace",
+    "value": "13"
+  },
+  {
+    "at": "w:document/w:body/w:p[33]/w:hyperlink/w:r[7]/w:t/text()",
+    "op": "replace",
+    "value": "15"
+  },
+  {
+    "at": "w:document/w:body/w:p[34]/w:hyperlink/w:r[7]/w:t/text()",
+    "op": "replace",
+    "value": "15"
+  },
+  {
+    "at": "w:document/w:body/w:p[38]/w:hyperlink/w:r[7]/w:t/text()",
+    "op": "replace",
+    "value": "16"
+  },
+  {
+    "at": "w:document/w:body/w:p[44]/w:hyperlink/w:r[7]/w:t/text()",
+    "op": "replace",
+    "value": "20"
+  },
+  {
+    "at": "w:document/w:body/w:p[47]/w:hyperlink/w:r[7]/w:t/text()",
+    "op": "replace",
+    "value": "22"
+  },
+  {
+    "at": "w:document/w:body/w:p[49]/w:hyperlink/w:r[7]/w:t/text()",
+    "op": "replace",
+    "value": "26"
+  },
+  {
+    "at": "w:document/w:body/w:p[50]/w:hyperlink/w:r[7]/w:t/text()",
+    "op": "replace",
+    "value": "26"
+  },
+  {
+    "at": "w:document/w:body/w:p[51]/w:hyperlink/w:r[7]/w:t/text()",
+    "op": "replace",
+    "value": "26"
+  },
+  {
+    "at": "w:document/w:body/w:p[52]/w:hyperlink/w:r[7]/w:t/text()",
+    "op": "replace",
+    "value": "26"
+  },
+  {
+    "at": "w:document/w:body/w:p[53]/w:hyperlink/w:r[7]/w:t/text()",
+    "op": "replace",
+    "value": "26"
+  },
+  {
+    "at": "w:document/w:body/w:p[54]/w:hyperlink/w:r[7]/w:t/text()",
+    "op": "replace",
+    "value": "27"
+  },
+  {
+    "at": "w:document/w:body/w:p[55]/w:hyperlink/w:r[7]/w:t/text()",
+    "op": "replace",
+    "value": "28"
+  },
+  {
+    "at": "w:document/w:body/w:p[56]/w:hyperlink/w:r[7]/w:t/text()",
+    "op": "replace",
+    "value": "29"
+  },
+  {
+    "at": "w:document/w:body/w:p[57]/w:hyperlink/w:r[7]/w:t/text()",
+    "op": "replace",
+    "value": "29"
+  },
+  {
+    "at": "w:document/w:body/w:p[58]/w:hyperlink/w:r[7]/w:t/text()",
+    "op": "replace",
+    "value": "29"
+  },
+  {
+    "at": "w:document/w:body/w:p[59]/w:hyperlink/w:r[7]/w:t/text()",
+    "op": "replace",
+    "value": "30"
+  },
+  {
+    "at": "w:document/w:body/w:p[60]/w:hyperlink/w:r[7]/w:t/text()",
+    "op": "replace",
+    "value": "30"
+  },
+  {
+    "at": "w:document/w:body/w:p[61]/w:hyperlink/w:r[7]/w:t/text()",
+    "op": "replace",
+    "value": "31"
+  },
+  {
+    "at": "w:document/w:body/w:p[62]/w:hyperlink/w:r[7]/w:t/text()",
+    "op": "replace",
+    "value": "31"
+  },
+  {
+    "at": "w:document/w:body/w:p[63]/w:hyperlink/w:r[7]/w:t/text()",
+    "op": "replace",
+    "value": "31"
+  },
+  {
+    "at": "w:document/w:body/w:p[64]/w:hyperlink/w:r[7]/w:t/text()",
+    "op": "replace",
+    "value": "32"
+  },
+  {
+    "at": "w:document/w:body/w:p[65]/w:hyperlink/w:r[7]/w:t/text()",
+    "op": "replace",
+    "value": "32"
+  },
+  {
+    "at": "w:document/w:body/w:p[66]/w:hyperlink/w:r[7]/w:t/text()",
+    "op": "replace",
+    "value": "32"
+  },
+  {
+    "at": "w:document/w:body/w:p[67]/w:hyperlink/w:r[7]/w:t/text()",
+    "op": "replace",
+    "value": "32"
+  },
+  {
+    "at": "w:document/w:body/w:p[68]/w:hyperlink/w:r[7]/w:t/text()",
+    "op": "replace",
+    "value": "32"
+  },
+  {
+    "at": "w:document/w:body/w:p[69]/w:hyperlink/w:r[7]/w:t/text()",
+    "op": "replace",
+    "value": "33"
+  },
+  {
+    "at": "w:document/w:body/w:p[70]/w:hyperlink/w:r[7]/w:t/text()",
+    "op": "replace",
+    "value": "34"
+  },
+  {
+    "at": "w:document/w:body/w:p[71]/w:hyperlink/w:r[7]/w:t/text()",
+    "op": "replace",
+    "value": "34"
+  },
+  {
+    "at": "w:document/w:body/w:p[72]/w:hyperlink/w:r[7]/w:t/text()",
+    "op": "replace",
+    "value": "35"
+  },
+  {
+    "at": "w:document/w:body/w:p[73]/w:hyperlink/w:r[7]/w:t/text()",
+    "op": "replace",
+    "value": "37"
+  },
+  {
+    "at": "w:document/w:body/w:p[74]/w:hyperlink/w:r[7]/w:t/text()",
+    "op": "replace",
+    "value": "37"
+  },
+  {
+    "at": "w:document/w:body/w:p[75]/w:hyperlink/w:r[7]/w:t/text()",
+    "op": "replace",
+    "value": "37"
+  },
+  {
+    "at": "w:document/w:body/w:p[76]/w:hyperlink/w:r[7]/w:t/text()",
+    "op": "replace",
+    "value": "37"
+  }
+]

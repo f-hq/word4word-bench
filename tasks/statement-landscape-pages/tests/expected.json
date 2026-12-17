@@ -1,0 +1,14 @@
+{
+  "answer": [
+    10,
+    11,
+    12,
+    25
+  ],
+  "answer_file": "out/answer.json",
+  "key": "pages",
+  "kind": "question",
+  "question": "landscape-pages",
+  "start": "statement.docx",
+  "task": "statement-landscape-pages"
+}

@@ -1,0 +1,12 @@
+{
+  "answer": 23,
+  "answer_file": "out/answer.json",
+  "find": [
+    "PUBLICATIONS"
+  ],
+  "key": "page",
+  "kind": "question",
+  "question": "page-of",
+  "start": "cv.docx",
+  "task": "cv-heading-page"
+}

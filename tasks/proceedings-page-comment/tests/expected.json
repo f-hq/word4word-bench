@@ -1,0 +1,10 @@
+{
+  "author": "Reviewer",
+  "comment": "Please check this paragraph.",
+  "docx": "out/proceedings.docx",
+  "kind": "commented",
+  "page": 17,
+  "paragraph": "Заключение. Следствием низкой комплаентности родителей явилось естественное течение синдрома Хантера с развитием паллиативного статуса у пациента.",
+  "start": "proceedings.docx",
+  "task": "proceedings-page-comment"
+}
