@@ -2,7 +2,7 @@
   <title>Word4Word Bench scores by task type</title>
   <rect x="0.5" y="0.5" width="719" height="423" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
   <text x="32" y="38" font-family='ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif' font-size="18" font-weight="700" fill="#101d38">Score by task type</text>
-  <text x="32" y="59" font-family='ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif' font-size="13" fill="#64748b">Adding Python recovers pure text and style edits, not tasks that depend on Word page breaks</text>
+  <text x="32" y="59" font-family='ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif' font-size="13" fill="#64748b">Adding Python mostly helps edits the agent can make in the XML; page questions stay near zero</text>
   <rect x="32" y="76" width="12" height="12" rx="3" fill="#154abb"/>
   <text x="50" y="86.5" font-family='ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif' font-size="12.5" font-weight="600" fill="#101d38">F-Office (both setups)</text>
   <rect x="210" y="76" width="12" height="12" rx="3" fill="#cbd5e1" stroke="#94a3b8" stroke-width="1"/>
