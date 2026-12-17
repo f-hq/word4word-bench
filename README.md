@@ -94,4 +94,4 @@ The open setups use `cli-open.yaml`, `mcp-open.yaml` and `libreoffice-open.yaml`
 - `image/` holds the Dockerfiles of the images, the script that builds them and the list of the images in `images.txt`.
 - `logo.svg` is the logo.
 
-The same files are in the GitHub repository [f-hq/word4word-bench](https://github.com/f-hq/word4word-bench) and in the Hugging Face Dataset [osolmaz/word4word-bench](https://huggingface.co/datasets/osolmaz/word4word-bench).
+The same files are in the GitHub repository [f-hq/word4word-bench](https://github.com/f-hq/word4word-bench) and in the Hugging Face Dataset [f-hq/word4word-bench](https://huggingface.co/datasets/f-hq/word4word-bench).
