@@ -28,6 +28,8 @@ These runs used GPT-6.1 Sol in Codex 0.178.0, with 3 tries of each task in each 
 
 F-Office solved all 90 tries in both setups. With LibreOffice only, the agent solved 3 of 90 tries, all on the same task. In the open setup it solved 22 of 90. F-Office's MCP server has not been run yet.
 
+The full records of these runs, with every command of the agent, the files it wrote and the check of each try, are in the Dataset [f-hq/word4word-bench-runs](https://huggingface.co/datasets/f-hq/word4word-bench-runs).
+
 ## Tasks
 
 The 30 tasks use 24 real documents of 30 to 120 pages, in English, Spanish, Slovak, Arabic and Russian: reports, acts and regulations, research papers, guidelines, a thesis, a CV, a court judgment and the proceedings of a conference. Word for Windows printed every document when the tasks were made, and every answer comes from Word's pages.
