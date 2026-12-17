@@ -1,0 +1,5 @@
+f-office-tool-only word4word-bench:f-office-tool-only-38e9d4db94e1
+f-office-open word4word-bench:f-office-open-b0b1eadffa84
+libreoffice-tool-only word4word-bench:libreoffice-tool-only-4095bedebc4a
+libreoffice-open word4word-bench:libreoffice-open-da32bfea513a
+verifier word4word-bench:verifier-79bb3f4904b2

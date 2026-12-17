@@ -1,0 +1,12 @@
+# Word4Word Bench's mcp arm in the open condition: the agent reaches its tool through the MCP server `foffice`, which the harness starts with `foffice mcp --allow /app`. In the open condition, the agent may use any program in its container besides its arm's tool.
+# Written by `word4word-bench generate`; do not edit it by hand. Run it from the
+# repository's root:
+# harbor run -p TASKS -c configs/mcp-open.yaml --mcp-config configs/foffice-mcp.yaml -a AGENT -m MODEL
+environment:
+  env:
+    WORD4WORD_PROCESSOR: f-office
+    WORD4WORD_RUN: mcp-open
+  extra_docker_compose:
+    - configs/f-office-open.compose.yaml
+extra_instructions:
+  - "Use F-Office (`foffice`) to read, look at and change the documents. You may also use any other program in the container."

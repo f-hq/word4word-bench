@@ -1,0 +1,10 @@
+# The command line arm's search path in a login shell, such as Codex's `bash -lc`, which sets
+# the path anew from /etc/profile: foffice-path.sh in /etc/profile.d, from the repository's root,
+# where Harbor runs (PWD). Written by `word4word-bench generate`; do not edit it by hand.
+services:
+  main:
+    volumes:
+      - type: bind
+        source: ${PWD}/configs/foffice-path.sh
+        target: /etc/profile.d/foffice-path.sh
+        read_only: true

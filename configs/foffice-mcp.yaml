@@ -1,0 +1,7 @@
+# F-Office's MCP server, which the MCP arm's runs give the agent with `--mcp-config`.
+# Written by `word4word-bench generate`; do not edit it by hand.
+mcp_servers:
+  - name: foffice
+    transport: stdio
+    command: /opt/foffice/bin/foffice
+    args: ["mcp", "--allow", "/app"]

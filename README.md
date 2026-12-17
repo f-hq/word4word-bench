@@ -7,37 +7,89 @@ tags:
 - harbor
 ---
 
+<p align="center"><img src="logo.svg" alt="Word4Word Bench" width="560"></p>
+
 # Word4Word Bench
 
-Word4Word Bench is an agent benchmark of 30 tasks on Word documents, in the [Harbor](https://github.com/harbor-framework/harbor) task format. Each task gives the agent a `.docx` file and asks a question about the pages that Microsoft Word prints, or asks for a change after which Word must still print the right pages.
+Word4Word Bench measures how well a DOCX editor lets AI agents read and preserve original MS Word layouts. It has 30 tasks on real Word documents, in the [Harbor](https://github.com/harbor-framework/harbor) task format. Each task gives a coding agent a `.docx` file and one word processor. The agent must answer a question about the pages that Microsoft Word prints, or change the file so that Word still prints the right pages. An agent whose tool lays out the pages in another way counts the wrong pages and checks its work against them.
 
-This is a working version. The tasks can still change, and the history of this repository may be rewritten until they are stable.
+This repository holds everything a run needs: the tasks, the run setups, the agent's skill and the files that build the container images. This is a working version. The tasks can still change, and the history of this repository may be rewritten until they are stable.
+
+## Results
+
+These runs used GPT-6.1 Sol in Codex 0.178.0, with 3 tries of each task in each setup, on 17 December 2026. Their F-Office image held a development build of F-Office from between the releases 0.9.1 and 0.10.0. The images that this repository builds hold the release 0.10.0.
+
+| Word processor | Official score | Open setup |
+|---|---:|---:|
+| F-Office, command line | 100% | 100% |
+| LibreOffice 26.8 | 3.33% | 24.44% |
+
+F-Office solved all 90 tries in both setups. With LibreOffice only, the agent solved 3 of 90 tries, all on the same task. In the open setup, where it may also use Python and the zip tools, it solved 22 of 90. F-Office's MCP server has not been run yet.
 
 ## Tasks
 
-The folder `tasks/` holds one Harbor task folder for each task, with the agent's files in `environment/`, the oracle answer in `solution/` and the check in `tests/`.
+The 30 tasks use 24 real documents of 30 to 120 pages, in English, Spanish, Slovak, Arabic and Russian: reports, acts and regulations, research papers, guidelines, a thesis, a CV, a court judgment and the proceedings of a conference. Word for Windows printed every document when the tasks were made, and every answer comes from Word's pages.
 
-The tasks use 24 real documents of 30 to 120 pages, in English, Spanish, Slovak, Arabic and Russian. They ask for a page count, for the page of a heading, a chart or a table, or for the landscape pages. Other tasks ask for a text change that keeps every page, a contents list brought up to date, a comment on the first paragraph of a page, or a layout change such as one page fewer. Every real document was printed with Word for Windows when the tasks were made, and every answer comes from Word's pages.
+| Kind of task | Tasks | Example |
+|---|---:|---|
+| A question about the pages | 16 | On which page is a heading? |
+| A text change that keeps every page | 5 | Correct one number |
+| A contents list brought up to date | 3 | Fix the page numbers |
+| A comment at the top of a page | 2 | Comment on page 11 |
+| A layout change | 4 | One page fewer |
 
+This is the full instruction of one task:
+
+> /app/act.docx is a national act on an intelligence office, made with Microsoft Word for Windows. Make Word print it on one page fewer than it prints it now, only by lowering the space before the paragraphs of the paragraph style "subsection" ("Spacing Before" in the definition of that style) to a whole number of points. Change nothing else: no text, no other style and no other property of this one, no paragraph's own formatting and no section. Write the result to /app/out/act.docx.
+>
+> You have 60 minutes.
+
+Each task folder holds the agent's files in `environment/`, the oracle answer in `solution/` and the check in `tests/`. The check of a question compares the agent's answer with Word's. The check of a change compares the agent's file with the start file and accepts only the asked change. Word printed every accepted answer when the task was made, so the check itself needs no Word.
 
 ## Setups
 
-A run gives the agent one word processor: F-Office, through its command line or its MCP server, or LibreOffice. In the tool-only setups the agent has that word processor and basic shell commands. In the open setups it can also use Python and the zip tools, so it can read and change the XML inside the file. No setup can reach the internet, except the model's endpoint.
+Each setup gives the agent one word processor in a container that cannot reach the internet, except the model's endpoint.
+
+| Setup | Word processor |
+|---|---|
+| `cli-tool-only`, `cli-open` | F-Office's command line `foffice`, with its skill |
+| `mcp-tool-only`, `mcp-open` | F-Office's MCP server |
+| `libreoffice-tool-only`, `libreoffice-open` | LibreOffice 26.8 in headless mode, with its Python bridge |
+
+In a tool-only setup the container holds the word processor and basic shell commands. In an open setup it also holds Python and the zip tools, so the agent can read and change the XML inside the file without the word processor.
 
 ## Score
 
-The official score of an agent and a model with one word processor is the score of its tool-only setup. That score is the share of the 30 tasks that it solves, with each task counting the same, averaged over the tries. A try that ends in an error counts as a failure. The score of the open setup is given next to the official score.
+The official score of an agent and a model with one word processor is its score in the tool-only setup. That score is the share of the 30 tasks that it solves, with each task counting the same, averaged over the tries. A try that ends in an error counts as a failure. The score of the open setup is given next to the official score.
 
 ## Running
 
-The setups are the run configs in `configs/` of the generator repository, [osolmaz/word4word-bench](https://github.com/osolmaz/word4word-bench), and its `image/build-images.sh` builds the images that the tasks name. The images are not on a registry yet. From the root of the generator repository, with this repository at `../word4word-bench-dataset`:
+You need Docker 24 or newer, Harbor 0.28 and an endpoint that serves an OpenAI model to Codex. The images hold Codex 0.178.0, because the tasks allow no network for installing an agent.
+
+First build the images:
 
 ```bash
-harbor run -p ../word4word-bench-dataset/tasks -c configs/cli-tool-only.yaml \
-  --skill target/word4word-bench-image/skills/foffice \
-  -a codex -m openai/gpt-6.1-sol -k 3
+image/build-images.sh
 ```
 
-## Source
+The script builds five images in the local Docker store. Each Dockerfile installs only pinned public files: Debian by its digest with exact package versions, and Codex 0.178.0 and F-Office 0.10.0 from their GitHub releases, checked by their SHA-256. The script names each image by a hash of its Dockerfile, so the names match the ones in the tasks and the setups, and it writes them to `image/images.txt`. It also copies F-Office's skill out of F-Office's image to `skills/foffice/`. Harbor must see the local images: if Docker's default builder is not the one called `default`, set `BUILDX_BUILDER=default`.
 
-`word4word-bench build` made the tasks at commit `c8677b7` of the generator repository. The same files are in the GitHub repository [f-hq/word4word-bench](https://github.com/f-hq/word4word-bench) and the Hugging Face Dataset [osolmaz/word4word-bench](https://huggingface.co/datasets/osolmaz/word4word-bench).
+Then run a setup from the root of this repository:
+
+```bash
+harbor run -p tasks -c configs/cli-tool-only.yaml --skill skills/foffice -a codex -m openai/gpt-6.1-sol -k 3
+harbor run -p tasks -c configs/mcp-tool-only.yaml --mcp-config configs/foffice-mcp.yaml -a codex -m openai/gpt-6.1-sol -k 3
+harbor run -p tasks -c configs/libreoffice-tool-only.yaml -a codex -m openai/gpt-6.1-sol -k 3
+```
+
+The open setups use `cli-open.yaml`, `mcp-open.yaml` and `libreoffice-open.yaml` in the same way. With `-a oracle` every task must get the reward 1, and with `-a nop` the reward 0.
+
+## Contents
+
+- `tasks/` holds the 30 task folders.
+- `configs/` holds the run configs of the setups.
+- `skills/foffice/` holds F-Office's skill for the command line setups.
+- `image/` holds the Dockerfiles of the images, the script that builds them and the list of the images in `images.txt`.
+- `logo.svg` is the logo.
+
+The same files are in the GitHub repository [f-hq/word4word-bench](https://github.com/f-hq/word4word-bench) and in the Hugging Face Dataset [osolmaz/word4word-bench](https://huggingface.co/datasets/osolmaz/word4word-bench).

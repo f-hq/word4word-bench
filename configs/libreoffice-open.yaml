@@ -1,0 +1,12 @@
+# Word4Word Bench's libreoffice arm in the open condition: the agent reaches its tool through LibreOffice in headless mode (`soffice`) and its Python bridge, in the LibreOffice arm's image, which has no F-Office. In the open condition, the agent may use any program in its container besides its arm's tool.
+# Written by `word4word-bench generate`; do not edit it by hand. Run it from the
+# repository's root:
+# harbor run -p TASKS -c configs/libreoffice-open.yaml -a AGENT -m MODEL
+environment:
+  env:
+    WORD4WORD_PROCESSOR: libreoffice
+    WORD4WORD_RUN: libreoffice-open
+  extra_docker_compose:
+    - configs/libreoffice-open.compose.yaml
+extra_instructions:
+  - "Use LibreOffice (`soffice`, and its Python bridge `uno` with `python3`) to read, look at and change the documents. You may also use any other program in the container."

@@ -1,0 +1,5 @@
+# The image of the word processor libreoffice in the open condition in place of the task's, for
+# Docker Compose. Written by `word4word-bench generate`; do not edit it by hand.
+services:
+  main:
+    image: word4word-bench:libreoffice-open-da32bfea513a

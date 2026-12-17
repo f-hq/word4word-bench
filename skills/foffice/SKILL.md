@@ -1,0 +1,678 @@
+---
+name: foffice
+description: "The Swiss Army knife for DOCX files — a fast, Word-accurate drop-in replacement for converting, reading, editing, checking, and visually diffing Word documents. Use it whenever creating, reading, editing, validating, converting to PDF or PNG, visually diffing, or comparing a DOCX file against Microsoft Word."
+---
+
+# foffice 0.10.0
+
+The Swiss Army knife for DOCX files — a fast, Word-accurate drop-in replacement for converting, reading, editing, checking, and visually diffing Word documents.
+
+`foffice COMMAND --help` prints the part of this file about one command.
+
+## Quick command index
+
+| Command | Purpose |
+| --- | --- |
+| `foffice new` | Create a blank DOCX file |
+| `foffice convert` | Convert DOCX files to PDF or PNG page images |
+| `foffice read` | Read document paragraphs, tables, addresses, or raw XML |
+| `foffice edit` | Apply atomic JSON patch edits to a DOCX file |
+| `foffice redline` | Generate a tracked-change redline comparing two DOCX files |
+| `foffice check` | Validate a DOCX package, OOXML schemas, and references |
+| `foffice diff` | Visually diff two DOCX files and render changed regions |
+| `foffice config` | Show active layout configuration and layer overrides |
+| `foffice skill` | Print or install the agent SKILL.md for foffice |
+| `foffice report` | Submit a Word layout comparison report |
+| `foffice update` | Check for or install foffice updates |
+| `foffice mcp` | Start the stdio MCP server for coding agents |
+| `foffice serve` | Start the live browser workspace and HTTP MCP server |
+| `foffice open` | Open DOCX files or folders in the live browser workspace |
+| `foffice link` | Print a single-use browser pairing URL for a live session |
+
+## Common workflows
+
+- **Read, edit, and verify pagination**:
+1. `foffice read doc.docx` (auto-switches to tab-separated agent output when run by a coding agent).
+2. `foffice edit doc.docx edits.json --out doc-v2.docx` (test first with `--dry-run`).
+3. `foffice check doc-v2.docx` (exit `0` means no package/schema/reference errors).
+4. `foffice diff doc.docx doc-v2.docx --outdir diff` or `foffice convert doc-v2.docx --to png --pages 1-3 --outdir pages`.
+- **Report a Word layout mismatch** (requires explicit user approval before uploading):
+- `foffice report doc.docx --pages 2-3 --note "Table wraps early" --wait` (defaults to `--access private`; files auto-delete after 30 days).
+
+## Options of every command
+
+- `--format <FORMAT>` (one of human, agent, json, quiet): The output: human, agent, json or quiet.
+
+Without it, agent when the environment shows an agent, and human otherwise.
+- `--color <WHEN>` (one of auto, always, never; default auto): When to use ANSI color: auto, always or never.
+
+Defaults to auto (interactive terminals only), honoring `NO_COLOR`, `CLICOLOR`, and `CLICOLOR_FORCE`. Machine formats (`--format agent`, `json`, `quiet`) and `foffice skill` never emit ANSI escape sequences.
+- `--target <ID>` (one of word-win): Word target profile whose pages to reproduce.
+
+Used when the --config file and --set name none; without any of them, uses the default target.
+- `--config <FILE>`: Configuration file in TOML (`foffice config --help` lists keys).
+
+Its values override the target's profile and --target.
+- `--set <KEY=VALUE>`: Override one configuration key (`KEY=VALUE`, repeatable).
+
+Applies over the target's profile, --target, and --config (such as `printer.dots_per_inch=1200`). Give it more than once for more keys; a later one wins.
+- `--fonts <DIR>`: Font folder to search before system fonts (repeatable).
+
+Adds the font files of each folder and its subfolders in order before the system's font folders.
+- `--no-system-fonts`: Use only `--fonts` folders and bundled open fonts, skipping system fonts
+- `--allow <DIR>`: Restrict file reads and writes to this folder (repeatable).
+
+Give it more than once for more folders. Without it, any path that the user can reach is allowed.
+
+## foffice new
+
+Usage: `foffice new [OPTIONS] <FILE>`
+
+Create a blank DOCX file
+
+Makes a blank DOCX file: one empty paragraph on a page of the size and margins that it is given, with the styles, the lists and the settings that a new document starts from.
+
+- `<FILE>`: The DOCX file to make, in a folder that is made when it does not exist
+- `--page <PAGE>` (one of a4, letter; default a4): The size of the paper
+- `--landscape`: Turn the page on its side, wider than it is tall
+- `--margins <LENGTH>` (default 1in): The margin on each side of the page, a length such as 2.5cm, 1in or 72pt
+- `--overwrite`: Overwrite FILE when it exists
+
+```text
+The new file holds one empty paragraph in one section, with the page's size, its side and its
+margins, and the header and footer half an inch from the edges. Its text is 11 pt Arial, and it
+has the styles Normal, Title, Heading1 to Heading3, Caption, ListParagraph and TableGrid, a
+bullet list (w:numId 1) and a numbered list (w:numId 2), and compatibility mode 15. No file is
+written when FILE exists, unless --overwrite.
+
+Examples:
+  foffice new report.docx
+  foffice new letter.docx --page letter --margins 2.5cm
+  foffice new wide.docx --landscape --overwrite
+```
+
+## foffice convert
+
+Usage: `foffice convert [OPTIONS] --to <TO> <FILE>...`
+
+Convert DOCX files to PDF or PNG page images
+
+Converts one or more DOCX files to PDF files, or to a PNG image for each page, with Word-accurate layout.
+
+- `<FILE>`: One or more Word files (.docx, .dotx, .docm) or folders containing them
+- `--to <TO>` (one of pdf, png): What to write: a PDF file or PNG page images
+- `--outdir <DIR>` (default .): The folder of the output files, which is made when it does not exist
+- `--out <FILE>`: The PDF file to write directly, instead of NAME.pdf in --outdir. Valid only with a single input file and --to pdf
+- `--jobs <N>`: Maximum number of files to convert in parallel for batch inputs. Defaults to available CPU parallelism when converting multiple files or a folder
+- `--pages <PAGES>`: The pages of the page images, one page or a range from 1, such as 3 or 2-4. Without it, every page
+- `--dpi <DPI>`: The resolution of the page images, in pixels per inch, at most 600; 96 when not given. Valid only with --to png
+- `--region <LEFT,TOP,WIDTH,HEIGHT>`: Draw only this part of one page: a box in points from the page's top left corner, as LEFT,TOP,WIDTH,HEIGHT, such as 72,90,300,120, in the units of the boxes that `foffice read` gives. Valid only with --to png and --pages of one page; the image has at most 1,700 × 2,200 pixels
+- `--markup-mode <MARKUP_MODE>` (one of no-markup, simple-markup, all-markup, original; default all-markup): Markup display mode: no-markup (none), simple-markup (simple), all-markup (all), or original. The default, all-markup, is what Word's Save as PDF gives: the document showing its markup
+- `--overwrite`: Overwrite output files that exist
+
+```text
+A PDF file holds every page, and its name is the input's name with .pdf unless --out names the
+file. Pass several files or folders to convert a batch into --outdir in parallel (--jobs N),
+preserving folder structure and skipping temporary ~$ lock files. Page images are PNG files, one
+for each page, named NAME-N.png with the page's number from 1, padded with zeros to the digits of
+the last page. With --region, the image of the one page of --pages shows only that box, in
+points from the page's top left corner. No file is written when one of them exists, unless
+--overwrite.
+
+Examples:
+  foffice convert report.docx --to pdf --outdir out
+  foffice convert a.docx b.docx reports/ --to pdf --outdir out --jobs 4
+  foffice convert report.docx --to pdf --out out/report.pdf --markup all-markup
+  foffice convert report.docx --to png --pages 3
+  foffice convert report.docx --to png --pages 2-4 --dpi 150 --outdir pages --overwrite
+  foffice convert report.docx --to png --pages 3 --region 72,90,300,120 --dpi 300
+```
+
+## foffice read
+
+Usage: `foffice read [OPTIONS] <FILE>`
+
+Read document paragraphs, tables, addresses, or raw XML
+
+Prints the paragraphs and tables of the body, the headers and the footers with their addresses, pages, styles, text and formatting, or the XML of one element of a part.
+
+- `<FILE>`: The DOCX file
+- `--at <ADDRESS>`: Print only the block at this address and the blocks in it, such as p12, t2, t2/r4 or h1/p1 (the first paragraph of the first header). With --part, a path in that part from its root element, such as w:document/w:body/w:tbl/w:tr or w:document/w:body/w:p/w:pPr/w:jc/@w:val, which may match several nodes, such as w:document//w:drawing at any depth
+- `--part <PART>`: Print each node that the path of --at matches in this part, such as word/styles.xml, as an operation's expect takes it, with its own path
+- `--pages <PAGES>`: Print only the blocks with a line on these pages, one page or a range from 1, such as 3 or 2-4. Not with --part
+- `--revisions`: Print tracked revisions of the document (with IDs, kinds, authors, dates, addresses, text, and page boxes). Not with --part
+- `--comments`: Print threaded comments of the document (with IDs, parent links, authors, resolved state, anchor text, and page boxes). Not with --part
+
+```text
+Each line is a paragraph or a table, in the order of the document: those of the body, then
+those of each header (h1, h2, ...) and of each footer (f1, ...), with its address, the path of its
+element in its part, its kind, the pages that its lines lie on, its paragraph style, its text,
+the part that holds it when that is not word/document.xml, and its formatting: what Word's
+formatting panes report after the styles, the list and the own properties, where it differs from
+the defaults that the json format gives (a paragraph of the default style without properties of
+its own), with a list's label as Word shows it and the number of runs whose font differs. The
+paragraphs of a table's cells follow the table. Tabs show as \t and line breaks as \n; a field
+that Word computes, such as the page number, shows as {PAGE} or {NUMPAGES}, a note's reference as
+{FOOTNOTE} or {ENDNOTE}, and a picture or a drawing as {PICTURE}, {OBJECT} or {DRAWING}. Notes
+and text boxes are not listed yet.
+
+With --part, --at is a path in that part, as an operation names it and as the lines give it for
+word/document.xml, and read prints each node that it matches as an expect takes it: an element's
+XML as the part holds it, an attribute's value or an element's text. A step without [N] or
+[@name='value'] matches every child of its name, and // in place of / matches at any depth, so
+a path can match several nodes: then read prints each one's own path before it, the path that an
+operation's at takes. An operation's at must match exactly one node.
+
+Examples:
+  foffice read report.docx
+  foffice read report.docx --at p12
+  foffice read report.docx --at t2/r4 --format agent
+  foffice read report.docx --at h1/p1 --format json
+  foffice read report.docx --format json --fonts fonts --no-system-fonts
+  foffice read report.docx --part word/styles.xml --at "w:styles/w:style[@w:styleId='Heading1']"
+  foffice read report.docx --part word/document.xml --at w:document//w:drawing --format agent
+  foffice read report.docx --revisions --comments --format json
+```
+
+## foffice edit
+
+Usage: `foffice edit [OPTIONS] <FILE> <EDITS>`
+
+Apply atomic JSON patch edits to a DOCX file
+
+Makes the edits of an edit list, all or none, and prints the pages that changed.
+
+- `<FILE>`: The DOCX file
+- `<EDITS>`: The edit list: a JSON file, or - for stdin
+- `--out <OUT>`: The edited DOCX file to write, in a folder that is made when it does not exist
+- `--dry-run`: Make the operations and the checks, and write nothing
+- `--overwrite`: Overwrite --out when it exists
+- `--author <NAME>`: The author of tracked changes and of each comment of the list that names none
+- `--track-changes`: Record content edits as tracked revisions (w:ins / w:del). Requires --author (or `track_changes.author` in the edit list)
+- `--date <ISO>`: ISO 8601 UTC timestamp (YYYY-MM-DDTHH:MM:SSZ) of tracked revisions and of each comment of the list that names none. The time of the call when not given
+- `--enable-track-revisions`: Ensure `<w:trackRevisions/>` is enabled in `word/settings.xml`
+- `--refresh-fields`: Recalculate cached `=` formula and `SEQ` field results after applying edits
+
+```text
+The edit list is a JSON list of patch operations after XML Patch (RFC 5261), made all or none:
+when one operation fails, nothing is written. Each target names the file as it was before the
+list, so addresses and paths do not move.
+
+  op       add, replace or remove
+  part     the part, such as word/styles.xml; the main document part when it is left out
+  at       an address that foffice read prints, such as p12 or t2/r4/c1/p1, or a path from the
+           part's root element, such as w:document/w:body/w:p[3]/w:pPr/w:jc/@w:val: each step a
+           name with an optional [N], from 1 among the siblings of that name, or
+           [@prefix:name='value'], with the prefixes that the root element declares; an
+           attribute (@prefix:name) or text() may end it; leave at out to change a whole part
+  text     a range of the paragraph's text, which it holds once, also across runs
+  pos      before, after, prepend or append, for add
+  value    the new content: XML for an element or a part, plain text for an attribute, a text
+           node or a range of text
+  file     the path of a part's new content, such as a picture
+  comment  {author, initials, date, value}: a comment on the paragraph or on its range of
+           text; the author is --author when it is left out
+  inline   {file, descr, cx, cy}: a picture in line with the text, before or after a block in
+           a paragraph of its own, or at the start or the end of a paragraph; cx and cy are
+           lengths such as 12cm, 4in or 200pt, or EMUs, and the other keeps the aspect; with
+           neither, the picture takes its own size, no wider than the text column
+  expect   the element, the attribute or the text as it is now; required to replace or remove
+           an element; foffice read FILE --part PART --at PATH prints it
+  rel      {from, id}: the relationship to a new part, from the part from with the ID id,
+           which no relationship of that part has
+
+  {"op": "replace", "at": "p12", "text": "30 days", "value": "45 days"}
+  {"op": "replace", "at": "w:document/w:body/w:p[3]/w:pPr/w:jc/@w:val", "value": "center"}
+  {"op": "add", "at": "p12", "pos": "after", "value": "<w:p><w:r><w:t>New.</w:t></w:r></w:p>"}
+  {"op": "remove", "at": "t2/r4", "expect": "<w:tr>...</w:tr>"}
+  {"op": "add", "at": "p12", "text": "45 days", "comment": {"author": "Ann", "value": "Was 30."}}
+  {"op": "add", "at": "p4", "pos": "after", "inline": {"file": "chart.png", "descr": "Sales", "cx": "12cm"}}
+  {"op": "add", "part": "word/header1.xml", "value": "<w:hdr ...>...</w:hdr>", "rel": {"from": "word/document.xml", "id": "rIdH1"}}
+
+A range of text across a tab, a break, a field code or an equation, or across the edge of a
+hyperlink, a content control or a field, is an error, and new text takes the formatting of the
+run that it joins. An expect equals the node by namespace: names by their URI, attributes in
+any order, text exactly. An operation that changes a node conflicts with every other operation
+on it or inside it; several adds at one place keep the order of the list. Pass --track-changes
+with --author to record content edits as tracked revisions (w:ins/w:del), and use op "accept" or
+"reject" with at "revision:<id>" or "revisions", or "comment:<id>" to reply, resolve or delete
+comments. A remove of a part also removes its content type and the relationships to it.
+
+After the edits, foffice lays out the new file and prints the pages whose display list changed,
+the pages added and removed, and each new warning. When the new file has more errors of the
+package check (foffice check) of one kind in one part than the file before, or does not open in
+F-Office, nothing is written. When the operations change blocks in a way that F-Office knows,
+the new file must also have the text blocks that they make. --out is written through a temporary file
+and a rename, and --dry-run makes the same checks without writing.
+
+Examples:
+  foffice read report.docx --part word/document.xml --at 'w:document/w:body/w:p[3]'
+  foffice edit report.docx edits.json --dry-run
+  foffice edit report.docx edits.json --out report-2.docx
+  foffice edit report.docx - --out report.docx --overwrite < edits.json
+```
+
+## foffice redline
+
+Usage: `foffice redline [OPTIONS] --out <OUT> --author <NAME> <ORIGINAL> <REVISED>`
+
+Generate a tracked-change redline comparing two DOCX files
+
+Computes a deterministic tracked-change redline DOCX comparing two DOCX files.
+
+- `<ORIGINAL>`: Original baseline DOCX file
+- `<REVISED>`: Revised target DOCX file
+- `--out <OUT>`: Output redlined DOCX file, in a folder that is made when it does not exist
+- `--author <NAME>`: Author attributed to the generated tracked changes
+- `--date <ISO>`: Optional ISO 8601 UTC timestamp (YYYY-MM-DDTHH:MM:SSZ) for generated tracked changes
+- `--enable-track-revisions`: Ensure `<w:trackRevisions/>` is enabled in `word/settings.xml`
+- `--overwrite`: Overwrite --out when it exists
+
+```text
+Computes a deterministic tracked-change redline DOCX from ORIGINAL to REVISED, preserving all
+untouched parts of ORIGINAL (styles, headers, footers, numbering, images, themes) byte-for-byte.
+Emits word-level w:ins/w:del revisions attributed to --author.
+
+Examples:
+  foffice redline v1.docx v2.docx --author "Alice" --out redline.docx
+  foffice redline v1.docx v2.docx --author "Alice" --enable-track-revisions --out redline.docx --overwrite
+```
+
+## foffice check
+
+Usage: `foffice check [OPTIONS] <FILE>`
+
+Validate a DOCX package, OOXML schemas, and references
+
+Prints the faults of the package of a DOCX file, of the XML of its parts against the schemas and of the references between and inside its parts, each with its part, the path of its element and its fix.
+
+- `<FILE>`: The DOCX file
+
+```text
+check reads the package of a DOCX file, the XML of its parts against the schemas of ECMA-376,
+and the references between and inside its parts, and prints each fault that it finds: its severity, its kind, its part, the path of its element in
+the part when it has one, and what fixes it. It lays out nothing and needs no fonts.
+
+The package: each part has a content type, by a Default for its extension or an Override for its
+name; the target of each relationship in the package is a part that the package holds, of a
+content type that fits the relationship's type; no two relationships of one part share an ID;
+and the package names its main document.
+
+The schemas, in each XML part whose root element ECMA-376 Transitional declares: the order and
+the number of each element's children, the elements and attributes of the schemas' namespaces
+that an element does not allow, the attributes that it needs, and the values of attributes and
+of text. An element or attribute of a namespace that mc:Ignorable names, or of Word's own
+extensions (http://schemas.microsoft.com/office/...), is passed over; mc:AlternateContent counts
+as the content of its mc:Fallback; any other namespace is a fault.
+
+The references, in the main document and its headers, footers, notes, comments, styles and
+numbering: each r:id, r:embed and r:link names a relationship of its part, of a type that fits
+its element; each comment range start, end and reference names a comment of the comments part,
+and each range has a start and an end; each w:numId other than 0 names a w:num; each w:pStyle,
+w:rStyle and w:tblStyle names a style that the styles part defines; and no two drawings
+(wp:docPr) or bookmarks (w:bookmarkStart) share an ID. The content of an mc:Fallback counts for
+its relationships only.
+
+A finding is a warning when the target's Word opens a file that has it, such as a style that
+the styles part does not define, and an error when Word refuses such a file or when its outcome
+is not known, such as a part that is not XML. The path of a finding is the one that foffice
+read FILE --part PART --at PATH takes.
+
+The exit code is 0 when no finding is an error and 1 when one is; errors of the command have
+their own codes from 2.
+
+Examples:
+  foffice check report.docx
+  foffice check report.docx --format json
+  foffice check report.docx --format quiet
+```
+
+## foffice diff
+
+Usage: `foffice diff [OPTIONS] <BEFORE> <AFTER>`
+
+Visually diff two DOCX files and render changed regions
+
+Prints the pages that differ between two DOCX files, and draws an image of each changed region of a changed page.
+
+- `<BEFORE>`: The DOCX file before
+- `<AFTER>`: The DOCX file after
+- `--pages <PAGES>`: The pages to compare, one page or a range from 1, such as 3 or 2-4, by their numbers in both files. Without it, every page
+- `--outdir <DIR>` (default .): The folder of the region images, which is made when it does not exist
+- `--dpi <DPI>` (default 96): The resolution at which the pages are compared, in pixels per inch, at most 300. The region images have twice it
+- `--max-regions <N>` (default 20): The most region images that one run draws; the regions past it are listed without an image. 0 draws none
+- `--overwrite`: Overwrite region images that exist
+
+```text
+diff lays out both files for one target with the same fonts and pairs their pages by number. A
+page changed when its display list differs; the pages past the last page of the shorter file
+were added or removed. --pages takes the pages by their numbers in both files.
+
+For each changed page, both pages are drawn at --dpi, and every pixel whose color differs is a
+change. A region holds the changes less than 1/6 in apart, with a margin of 1/12 in; regions
+whose margins meet are joined. Its box is in points from the page's top left corner. Each
+region has an image at twice --dpi, NAME-diff-pN-rM.png with the name of the second file: the
+region of the first file on the left and of the second on the right, with the ink that only the
+first file draws in red and the ink that only the second draws in green. A run draws at most
+--max-regions images and lists the regions past it without one, with the next command for
+their pages. An insert moves the lines after it, so its region goes on to the end of the page.
+
+The exit code is 0 when no compared page differs and 1 when one does, as diff(1) gives it;
+errors have their own codes from 2.
+
+Examples:
+  foffice diff report.docx report-2.docx
+  foffice diff report.docx report-2.docx --pages 3 --outdir diff --dpi 150
+  foffice diff report.docx report-2.docx --format quiet --max-regions 0
+```
+
+## foffice config
+
+Usage: `foffice config [OPTIONS]`
+
+Show active layout configuration and layer overrides
+
+Prints each value of the configuration, with where it comes from: the target's profile, --target, the --config file or a --set.
+
+
+```text
+The keys:
+  target                  the target whose pages to reproduce, one of those that --target takes
+  printer.dots_per_inch   the resolution of the printer that Word lays out for, the same across
+                          and down: Word's places move onto that printer's grid; --dpi is the
+                          resolution of page images only
+  printer.page_offset     the PDF writer's page offset on that printer: none; without it, the
+                          target's printer has the target's offset, and another printer none
+  zone_minutes            the time zone of Word's machine, in minutes east of UTC, such as 480
+                          for UTC+8 or -300 for UTC-5
+  number_separators       the decimal and the group separator of the machine's numbers, such
+                          as .,
+  fonts.installed.FAMILY  true when Word's machine has the family, as Word has the family of a
+                          face that a document carries; false when it lacks the family
+  fonts.use.FAMILY        the family that draws FAMILY where this computer has no face of
+                          FAMILY, before the fonts that can replace FAMILY
+
+Each value comes from the target's profile, then --target, then the --config file, then each
+--set in order: a later one wins, key by key. A --config file is TOML with these keys, such as
+printer.dots_per_inch = 1200 or [fonts.installed] with "Comic Sans MS" = true, and holds at
+most 64 KiB. The VALUE of --set reads as a TOML value, else as a text; a family with a space
+takes quotes in the key, such as --set 'fonts.installed."Comic Sans MS"=true'.
+
+Each line shows the key, the value and where the value comes from, and, for a value that
+another layer changed, the target profile's value.
+
+Examples:
+  foffice config
+  foffice config --set printer.dots_per_inch=1200 --set zone_minutes=-300
+  foffice config --config my-office.toml --format json
+```
+
+## foffice skill
+
+Usage: `foffice skill [OPTIONS]`
+
+Print or install the agent SKILL.md for foffice
+
+Prints the skill of foffice for agents, made from its commands, or writes it into a folder of skills.
+
+- `--outdir <DIR>`: The folder of skills, such as .agents/skills or .claude/skills, to write foffice/SKILL.md into. Without --outdir, --global, or --claude, the skill goes to stdout
+- `--global`: Install into the user's global skills folder (~/.agents/skills, or ~/.claude/skills with --claude)
+- `--claude`: Install into the Claude Code skills folder (.claude/skills, or ~/.claude/skills with --global)
+- `--overwrite`: Overwrite foffice/SKILL.md when it exists
+
+```text
+The skill is a SKILL.md file for agents that load skills from a folder, made from the commands
+of this foffice: a compact command index and common workflows, followed by each command with its
+usage, arguments, options, notes and examples, then addresses, output, fonts and exit codes. It
+always agrees with the binary that prints it, so run it again (or pass --refresh-skill to
+foffice update) after an update.
+
+Examples:
+  foffice skill
+  foffice skill --outdir .agents/skills
+  foffice skill --global --force
+  foffice skill --claude --overwrite
+```
+
+## foffice report
+
+Usage: `foffice report [OPTIONS] <FILE>`
+
+Submit a Word layout comparison report
+
+Uploads a DOCX file to Fidelity Check to compare its pages against Microsoft Word.
+
+- `<FILE>`: The DOCX file to upload to Fidelity Check
+- `--pages <PAGES>`: Pages where the layout looks different, such as `2` or `2-4`
+- `--note <TEXT>`: Short note describing what differs from Microsoft Word
+- `--access <ACCESS>` (one of private, public-link; default private): Visibility of the created check (`private` by default, or `public-link`)
+- `--reference-pdf <PDF>`: Optional Word-exported PDF to use as the reference instead of waiting for the Word worker
+- `--wait`: Poll Fidelity Check until Microsoft Word finishes rendering or times out
+- `--endpoint <URL>` (default https://f-office.org): Fidelity Check base URL (default `https://f-office.org`)
+
+```text
+Uploads FILE to Fidelity Check (https://f-office.org/check) to compare its rendered pages against
+Microsoft Word. Files stay private by default (--access private) and auto-delete after 30 days
+with instant deletion via the returned manage URL or token. Agents must ask the user for explicit
+approval before calling this command.
+
+Examples:
+  foffice report contract.docx --pages 2-3 --note "Table wraps one line early"
+  foffice report contract.docx --access public-link --wait
+  foffice report contract.docx --reference-pdf word-export.pdf --format json
+```
+
+## foffice update
+
+Usage: `foffice update [OPTIONS]`
+
+Check for or install foffice updates
+
+Updates the local foffice binary from official SHA-256 verified GitHub Releases.
+
+- `--check`: Check whether a newer release is available without modifying the binary
+- `--tag <TAG>`: Install a specific release tag (such as `v0.4.0`) instead of the latest release
+- `--refresh-skill`: Overwrite any existing installed foffice SKILL.md files after updating
+- `--force`: Allow downgrades or crossing a release protocol generation boundary
+
+```text
+Checks https://f-office.org/releases/latest.json (falling back to GitHub Releases SHA256SUMS.txt),
+verifies SHA-256 and runs the staged binary's --version check before replacing the live executable
+under a sibling lockfile. Standalone release installs also check in the background every 12 hours;
+set FOFFICE_NO_AUTO_UPDATE=1 (or CI=true) to disable automatic background updates. Package-manager
+installations (Homebrew, Cargo, mise, Nix, Scoop, Winget) are never modified in place.
+
+Examples:
+  foffice update --check
+  foffice update
+  foffice update --tag v0.4.0 --refresh-skill
+```
+
+## foffice mcp
+
+Usage: `foffice mcp [OPTIONS]`
+
+Start the stdio MCP server for coding agents
+
+Serves the commands as tools of the Model Context Protocol (MCP) on stdin and stdout, until stdin ends. When a compatible `foffice serve` is running for the session, bridges transparently to its live `/mcp` endpoint unless `--standalone` is passed.
+
+- `--session <NAME>`: Named session to bridge to when a live `foffice serve` is running (default `"default"`)
+- `--standalone`: Always run standalone on stdin/stdout instead of bridging to a running `foffice serve`
+
+```text
+The server speaks MCP on stdin and stdout, one JSON-RPC message on each line, and writes its start
+errors and the warnings of its fonts to stderr. Its tools are new, read, edit, check, diff,
+convert and report, the commands of foffice with the same names and arguments; diff and convert
+give their images in their results when a call names no output folder. The global options apply to
+every call: the target, the configuration, the fonts and the --allow folders, which limit the files
+that the calls read and write. --format does not apply.
+
+Examples:
+  foffice mcp
+  foffice mcp --allow ~/documents --fonts ~/fonts
+  claude mcp add foffice -- foffice mcp --allow .
+```
+
+## foffice serve
+
+Usage: `foffice serve [OPTIONS] [TARGETS]...`
+
+Start the live browser workspace and HTTP MCP server
+
+Runs the local live F-Office workspace server with native rendering, SSE live sync, and Streamable HTTP MCP.
+
+- `<TARGETS>`: Optional DOCX files to open as tabs or directories to mount in the workspace rail
+- `--bind <IP>` (default 127.0.0.1): IP address to bind (default `127.0.0.1`). Non-loopback binds require `--allow`
+- `--port <PORT>`: TCP port to listen on (defaults to 4190, falling back to an ephemeral port)
+- `--session <NAME>`: Named session for server discovery (overrides `FOFFICE_SESSION`; default `"default"`)
+- `--no-open`: Do not open the workspace URL in the default browser on startup
+- `--idle-exit <DURATION>` (default 0): Automatically exit after this idle duration with zero active browsers (e.g. `30m`, `0` disables)
+- `--reset-sessions`: Revoke all previously authorized browser sessions for this named session on startup
+- `--ephemeral`: Keep browser sessions in memory only (do not persist across restarts or reboots)
+
+```text
+Starts the local live F-Office workspace and Streamable HTTP MCP server on 127.0.0.1 (port 4190,
+falling back to an ephemeral port). Renders DOCX pages natively with local OS fonts, streams live
+updates to browsers via SSE (RFC 6902 JSON Patch), and exposes /mcp protected by the session's
+0600 bearer token. Binding to a non-loopback address requires at least one --allow directory.
+
+Examples:
+  foffice serve
+  foffice serve contract.docx ./docs
+  foffice serve --port 4190 --no-open
+  foffice serve --session work --idle-exit 30m
+```
+
+## foffice open
+
+Usage: `foffice open [OPTIONS] [TARGETS]...`
+
+Open DOCX files or folders in the live browser workspace
+
+Opens DOCX files or folders in the live F-Office workspace, reusing or starting a session server automatically.
+
+- `<TARGETS>`: DOCX files to open as tabs or directories to mount in the workspace rail
+- `--session <NAME>`: Named session to reuse or spawn (overrides `FOFFICE_SESSION`; default `"default"`)
+- `--port <PORT>`: Preferred TCP port when starting a new server
+- `--no-browser`: Do not launch the default browser (useful for scripts or headless verification)
+
+```text
+Opens one or more DOCX files or folders in the live F-Office workspace. Reuses an already running
+foffice serve for the same --session (default "default"), or spawns one in the background with
+--idle-exit 30m, then launches the workspace in your default browser.
+
+Examples:
+  foffice open report.docx
+  foffice open report.docx appendix.docx ./contracts
+  foffice open report.docx --no-browser --format json
+```
+
+## foffice link
+
+Usage: `foffice link [OPTIONS]`
+
+Print a single-use browser pairing URL for a live session
+
+Prints a single-use browser pairing link for an already-running `foffice serve` session.
+
+- `--session <NAME>`: Named session to mint a browser pairing link for (overrides `FOFFICE_SESSION`; default `"default"`)
+
+```text
+Mints and prints a single-use browser pairing URL (#bootstrap=...) for an already-running
+foffice serve session. Once opened, the browser receives a durable HttpOnly session cookie that
+survives server restarts and reboots (until expired or revoked via --reset-sessions).
+
+Examples:
+  foffice link
+  foffice link --session work
+  foffice link --format json
+```
+
+## Notes of every command
+
+```text
+Addresses:
+  An address names a paragraph or a table of the body. Each number counts from 1 among the
+  paragraphs (p), the tables (t), the rows (r) or the cells (c) of one place:
+    p12            the twelfth paragraph of the body
+    t2             the second table of the body
+    t2/r4/c1       the first cell of the fourth row of that table
+    t2/r4/c1/p1    the first paragraph of that cell; a cell holds tables too (t2/r4/c1/t1/r1/c1/p1)
+  Grammar: block = "p" N | "t" N ["/r" N ["/c" N ["/" block]]], with N a number from 1.
+
+Pages count from 1 in every option and output of foffice.
+
+Output (--format):
+  human   readable lines; the default when no agent runs the command
+  agent   tab-separated values with a header line, nothing cut; the default when one of the
+          variables CLAUDECODE, CLAUDE_CODE, CODEX_SANDBOX, CURSOR_AGENT, OPENCODE,
+          PI_CODING_AGENT, WINDSURF_AGENT, GEMINI_CLI or AI_AGENT is set
+  json    one JSON value on stdout; warnings and errors as JSON lines on stderr
+  quiet   only the names: one address or one written file on each line; no hints or warnings
+  Data goes to stdout. Hints, warnings and errors go to stderr. In the text of human and agent
+  output, a backslash is written \\, a tab \t, a line break \n and a carriage return \r, so
+  that each block takes one line.
+
+Color (--color):
+  auto    color on interactive terminals; honors NO_COLOR, CLICOLOR, and CLICOLOR_FORCE (default)
+  always  force ANSI color in human output and help, even when piped
+  never   disable all ANSI escape sequences
+  Machine formats (--format agent, json, quiet) and `foffice skill` output never emit ANSI escapes.
+
+Fonts:
+  The pages are Word's pages only with the target's fonts. foffice adds the fonts of each
+  --fonts folder first, then those of the system's font folders, with their subfolders; links
+  to folders are not followed. Then it adds the open fonts where the folders lack them, which
+  draw Arial, Arial Narrow, Arial Black, Times New Roman, Calibri, Cambria, Cambria Math, Aptos,
+  Aptos Display, Courier New, Georgia, Segoe UI, Comic Sans MS, Tahoma, Verdana and Leelawadee UI
+  with their widths, and the symbol fonts with their widths and other symbols. Each font that
+  the document asks for and another font draws gives a warning (font-substituted), and so does
+  each font file that does not load.
+
+Exit codes:
+  0   success
+  1   pages-differ: foffice diff found a page that changed, was added or was removed;
+      file-has-errors: foffice check found a finding that is an error
+  2   usage: an unknown option or a wrong value, such as a page range, an address or a key
+      of the configuration
+  3   input-unreadable: the input file cannot be read
+  4   not-docx: the file is not a DOCX package, or its content cannot be laid out
+  5   no-fonts: no font file was found in the font folders, in a build without the open fonts
+  6   font-folder: a folder of --fonts cannot be read
+  7   output-exists: an output file exists, and --overwrite is not given
+  8   output-unwritable: an output file or folder cannot be written
+  9   page-out-of-range: --pages names a page past the last page
+  10  address-not-found: --at names a block that the body does not have
+  11  render: the PDF file or a page image cannot be made
+  12  target: the target's profile or font environment does not read, a fault of foffice
+  13  edit-list: the edit list is not JSON, or an entry of it is not an edit
+  14  edit-not-made: an edit does not fit the file, or the edited file does not open in F-Office
+  15  limit-exceeded: a call asks for more than a named limit, such as --dpi above 600
+  16  path-not-allowed: a path lies outside the folders of --allow
+  17  network: a network request, Fidelity Check reply, or release download failed
+
+Configuration:
+  The configuration is the setup of Word's machine that changes its pages: the target, the
+  printer, the time zone, the separators of numbers and the fonts. Each value comes from the
+  target's profile unless --target, the --config file or a --set changes it, in that order;
+  foffice config prints each value and where it comes from, and foffice config --help lists
+  the keys.
+
+Examples:
+  foffice new report.docx --page letter
+  foffice convert report.docx --to pdf --outdir out
+  foffice convert report.docx --to pdf --set printer.dots_per_inch=1200
+  foffice convert report.docx --to png --pages 2-3 --dpi 96
+  foffice read report.docx
+  foffice read report.docx --at t2 --format json
+  foffice read report.docx --part word/document.xml --at 'w:document/w:body/w:p[3]'
+  foffice read report.docx --revisions --comments --format json
+  foffice edit report.docx edits.json --track-changes --author "Ann" --out report-2.docx
+  foffice redline v1.docx v2.docx --author "Ann" --out redline.docx
+  foffice check report-2.docx
+  foffice diff report.docx report-2.docx --pages 2-3
+  foffice report report.docx --pages 2 --note "Table wraps early" --wait
+  foffice config --config my-office.toml
+  foffice skill --outdir .agents/skills
+  foffice update --check
+```

@@ -1,0 +1,10 @@
+# Word4Word Bench's mcp arm in the tool-only condition: the agent reaches its tool through the MCP server `foffice`, which the harness starts with `foffice mcp --allow /app`. In the tool-only control, the agent may use its arm's tool alone; a document read or changed by other means is an arm breach.
+# Written by `word4word-bench generate`; do not edit it by hand. Run it from the
+# repository's root:
+# harbor run -p TASKS -c configs/mcp-tool-only.yaml --mcp-config configs/foffice-mcp.yaml -a AGENT -m MODEL
+environment:
+  env:
+    WORD4WORD_PROCESSOR: f-office
+    WORD4WORD_RUN: mcp-tool-only
+extra_instructions:
+  - "Use only F-Office (`foffice`) to read, look at and change the documents. Do not read or change a document, or any part of its package, with any other program or script."

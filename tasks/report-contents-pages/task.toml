@@ -12,7 +12,7 @@ instance = "development"
 timeout_sec = 3600
 
 [environment]
-docker_image = "f-office-word4word-bench:f-office-tool-only-968b4006e8c8"
+docker_image = "word4word-bench:f-office-tool-only-38e9d4db94e1"
 workdir = "/app"
 cpus = 2
 memory_mb = 4096
