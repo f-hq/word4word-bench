@@ -17,14 +17,16 @@ This repository holds everything a run needs: the tasks, the run setups, the age
 
 ## Results
 
+Each word processor runs in two setups. In the tool-only setup, the agent's container holds only the word processor and basic shell commands, so the agent must do all of its work through the word processor. This gives the official score. In the open setup, the container also holds Python and the zip tools, so the agent can also unpack the `.docx` file and change its XML directly, without the word processor.
+
 These runs used GPT-6.1 Sol in Codex 0.178.0, with 3 tries of each task in each setup, on 17 December 2026. Their F-Office image held a development build of F-Office from between the releases 0.9.1 and 0.10.0. The images that this repository builds hold the release 0.10.0.
 
-| Word processor | Official score | Open setup |
+| Word processor | Tool-only (official score) | Open |
 |---|---:|---:|
 | F-Office, command line | 100% | 100% |
 | LibreOffice 26.8 | 3.33% | 24.44% |
 
-F-Office solved all 90 tries in both setups. With LibreOffice only, the agent solved 3 of 90 tries, all on the same task. In the open setup, where it may also use Python and the zip tools, it solved 22 of 90. F-Office's MCP server has not been run yet.
+F-Office solved all 90 tries in both setups. With LibreOffice only, the agent solved 3 of 90 tries, all on the same task. In the open setup it solved 22 of 90. F-Office's MCP server has not been run yet.
 
 ## Tasks
 
